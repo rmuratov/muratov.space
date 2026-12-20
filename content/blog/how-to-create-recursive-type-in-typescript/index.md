@@ -1,7 +1,7 @@
 ---
 title: "How to create a recursive type in TypeScript"
 date: 2023-08-26T00:00:00+04:00
-description: TypeScript types can not be recursive. But interfaces can..
+description: TypeScript types cannot be recursive. But interfaces can.
 image: /images/preview.jpg
 ---
 
@@ -41,10 +41,10 @@ This is a collection of pages; every page is either a collection of pages or nul
 type RecursieveType = Record<string, RecursieveType | null>
 ```
 
-Does not work, TypeScript says:  
+It does not work. TypeScript says:
 
 ```
 TS2456: Type alias RecursieveType circularly references itself.
 ```
 
-It turned out that type aliases can not be recursive, but interfaces can. See the solution above.
+It turned out that type aliases cannot be recursive, but interfaces can. See the solution above.
