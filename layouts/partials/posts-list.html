@@ -1,8 +1,14 @@
-<ul class="mt-10 space-y-8 list-inside">
+<ul class="space-y-6 sm:space-y-7" role="list">
     {{ range where .Site.RegularPages "Section" "blog" }}
         <li>
-            <a class="text-2xl block font-bold" href="{{ .Permalink }}">{{ .Title }}</a>
-            <span class="text-sm block">{{ .Date.Format "January 2, 2006" }}</span>
+            <a
+                class="block wrap-anywhere text-xl font-bold underline-offset-4 hover:text-sky-300 hover:underline focus-visible:underline sm:text-2xl"
+                href="{{ .RelPermalink }}"
+                >{{ .Title }}</a
+            >
+            <time class="mt-1 block text-sm text-slate-400" datetime="{{ .Date.Format "2006-01-02" }}"
+                >{{ .Date.Format "January 2, 2006" }}</time
+            >
         </li>
     {{ end }}
 </ul>

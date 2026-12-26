@@ -65,9 +65,17 @@
     {{ end }}
 
 
-    <body class="px-4 md:px-20 py-5 dark:bg-slate-800 dark:text-amber-50 min-h-screen flex flex-col">
+    <body
+        class="mx-auto flex min-h-screen max-w-[44.5rem] flex-col px-4 py-5 sm:px-8 dark:bg-slate-800 dark:text-amber-50"
+    >
+        <a
+            class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-amber-50 focus:px-3 focus:py-2 focus:font-bold focus:text-slate-900"
+            href="#main-content"
+        >
+            Skip to content
+        </a>
         {{- partial "header.html" . -}}
-        <section role="main" class="md:flex md:justify-center flex-1">
+        <section id="main-content" role="main" tabindex="-1" class="mt-10 min-w-0 flex-1 sm:mt-14">
             {{- block "main" . }}{{- end }}
         </section>
         {{- partial "footer.html" . -}}

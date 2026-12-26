@@ -1,17 +1,34 @@
 {{ define "main" }}
-    <div class="prose prose-lg dark:prose-invert font-serif prose-headings:font-sans prose-a:hover:text-sky-400">
-        <h1>{{ .Title }}</h1>
-        <article>
-            <i>
-                {{ .Date.Format "January 2, 2006" }}
+    <article>
+        <header>
+            <h1 class="wrap-anywhere text-[clamp(2rem,5vw,3rem)] leading-[1.12] font-bold text-balance text-white">
+                {{ .Title }}
+            </h1>
+            <p class="mt-3 text-sm text-slate-400">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
                 {{ if ne .Date .Lastmod }}
-                    (updated {{ .Lastmod.Format "January 2, 2006" }})
+                    (updated
+                    <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time>)
                 {{ end }}
-            </i>
+            </p>
+        </header>
 
+        {{ if and .Params.toc .Fragments.Identifiers }}
+            <details
+                class="mt-6 rounded-md border border-slate-500 px-4 py-1 text-sm wrap-anywhere text-slate-300 [&_a]:inline-flex [&_a]:min-h-7 [&_a]:items-center [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-sky-300 [&_ul]:mb-2 [&_ul]:list-disc [&_ul]:pl-5"
+            >
+                <summary class="min-h-8 cursor-pointer py-2 font-bold text-amber-50">On this page</summary>
+                {{ .TableOfContents }}
+            </details>
+        {{ end }}
+
+
+        <div
+            class="prose prose-lg mt-7 max-w-none wrap-anywhere font-serif dark:prose-invert prose-headings:font-sans prose-a:hover:text-sky-300 prose-pre:overflow-x-auto prose-pre:border prose-pre:border-slate-600 prose-pre:bg-transparent! prose-pre:whitespace-pre prose-pre:wrap-normal"
+        >
             {{ .Content }}
-        </article>
-    </div>
+        </div>
+    </article>
 {{ end }}
 
 {{ define "jsonld" }}
