@@ -5,7 +5,8 @@
             <meta charset="UTF-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-            <link rel="stylesheet" href="/css/tailwind.css" />
+            {{- /* The content hash keeps browsers from using a cached stylesheet with newer markup. */ -}}
+            <link rel="stylesheet" href="/css/tailwind.css?v={{ readFile "static/css/tailwind.css" | md5 }}" />
 
             <link rel="canonical" href="{{ .Permalink }}" />
 
