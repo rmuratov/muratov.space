@@ -3,6 +3,7 @@ title: How I Use Ledger to Manage Personal Finance
 description: Introduction to my approach to plain text accounting using the ledger and hledger programs. iCloud sync and VS Code setup.
 date: 2023-06-30T18:09:16+04:00
 image: /images/calculator.jpg
+toc: true
 ---
 
 [Ledger](https://ledger-cli.org/) is a double-entry plaintext accounting system. Plaintext means that you do your finances by editing a simple text file and process it with a command line utility :) In this post, I share my approach to using Ledger. If you want to know more about plaintext accounting, visit https://plaintextaccounting.org/.

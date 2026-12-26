@@ -1,10 +1,26 @@
-<footer class="pt-20 flex flex-col space-y-1 text-lg md:text-base md:space-y-0 md:flex-row justify-between">
-    <div class="flex flex-col space-y-1 md:space-y-0 md:flex-row md:space-x-10">
-        <a class="underline hover:text-sky-400" href="/blog/">All posts</a>
-    </div>
-    <div class="flex flex-col space-y-1 md:space-y-0 md:flex-row md:space-x-5">
-        <a class="underline hover:text-sky-400" href="https://x.com/ramilmuratov">Twitter (now X)</a>
-        <a class="underline hover:text-sky-400" href="https://www.linkedin.com/in/ramil-muratov-7531b4147/">LinkedIn</a>
-        <a class="underline hover:text-sky-400" href="https://github.com/rmuratov">GitHub</a>
+<footer class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-14 text-sm text-slate-300">
+    {{ if and .IsPage (eq .Section "blog") }}
+        <a
+            class="inline-flex min-h-8 items-center underline underline-offset-4 hover:text-sky-300"
+            href="{{ "blog/" | relURL }}"
+            >All posts</a
+        >
+    {{ end }}
+    <div class="flex flex-wrap gap-x-5 gap-y-2 sm:ml-auto">
+        <a
+            class="inline-flex min-h-8 items-center underline underline-offset-4 hover:text-sky-300"
+            href="https://x.com/ramilmuratov"
+            >Twitter (now X)</a
+        >
+        <a
+            class="inline-flex min-h-8 items-center underline underline-offset-4 hover:text-sky-300"
+            href="https://www.linkedin.com/in/ramil-muratov-7531b4147/"
+            >LinkedIn</a
+        >
+        <a
+            class="inline-flex min-h-8 items-center underline underline-offset-4 hover:text-sky-300"
+            href="https://github.com/rmuratov"
+            >GitHub</a
+        >
     </div>
 </footer>

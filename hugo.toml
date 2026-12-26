@@ -8,6 +8,9 @@ enableRobotsTXT = true
 [markup.highlight]
 style = 'dracula'
 
+[markup.tableOfContents]
+endLevel = 2
+
 [params]
 twitter_handle = "@ramilmuratov"
 
