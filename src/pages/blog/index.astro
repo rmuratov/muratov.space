@@ -1,0 +1,24 @@
+---
+import PostList from "../../components/PostList.astro";
+import Base from "../../layouts/Base.astro";
+import { blogMetadata, blogSchema } from "../../lib/metadata";
+
+const structuredData = [
+  blogSchema,
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", Astro.site).href },
+      { "@type": "ListItem", position: 2, name: blogMetadata.title },
+    ],
+  },
+];
+---
+
+<Base {...blogMetadata} structuredData={structuredData}>
+  <div class="max-w-prose">
+    <h1 class="text-4xl mb-10">{blogMetadata.title}</h1>
+    <PostList />
+  </div>
+</Base>

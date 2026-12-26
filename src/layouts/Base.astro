@@ -1,0 +1,70 @@
+---
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { siteTitle } from "../lib/metadata";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+  structuredData?: object | object[];
+}
+
+const { title, description, image, type = "website", structuredData } = Astro.props;
+const pageTitle = title ?? siteTitle;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = image && new URL(image, Astro.site).href;
+const twitterHandle = "@ramilmuratov";
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title ? `${title} - ${siteTitle}` : siteTitle}</title>
+    <link rel="canonical" href={canonical.href} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="alternate" type="application/rss+xml" title={`Recent content on ${siteTitle}`} href="/index.xml" />
+    {description && <meta name="description" content={description} />}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical.href} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {description && <meta property="og:description" content={description} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:site" content={twitterHandle} />
+    <meta name="twitter:creator" content={twitterHandle} />
+    {
+      structuredData && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+        />
+      )
+    }
+  </head>
+  <body class="px-4 md:px-20 py-5 dark:bg-slate-800 dark:text-amber-50 min-h-screen flex flex-col">
+    <Header />
+    <main class="md:flex md:justify-center flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline async defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript>
+      <img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt="" referrerpolicy="no-referrer-when-downgrade" />
+    </noscript>
+  </body>
+</html>

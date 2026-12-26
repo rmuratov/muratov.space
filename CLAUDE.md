@@ -1,38 +1,19 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## Commands
 
-**Development** (two terminals required):
-
-```shell
-# Terminal 1 — build and watch Tailwind CSS
-npm ci && npm run tw
-
-# Terminal 2 — start Hugo dev server with drafts
-make
-```
-
-**One-off CSS build:**
-```shell
-npx tailwindcss -i ./tailwind.css -o ./static/css/tailwind.css --minify
-```
-
-**Format code:**
-```shell
-npx prettier --write .
-```
+- `npm ci` installs dependencies.
+- `npm run dev` runs the development server with draft posts.
+- `npm run build` generates the production site in `dist/`.
+- `npm run preview` serves the production build locally.
+- `npx prettier --check <files>` checks formatting for the given files.
 
 ## Architecture
 
-Hugo static site. No separate theme — layouts, styles, and static assets live directly in the project root.
-
-- **`content/`** — Markdown content (blog posts, homepage). Blog posts live in `content/blog/`.
-- **`layouts/`** — Go templates. `_default/` for base templates, `blog/` for blog pages, `partials/` for reusable components.
-- **`tailwind.css`** — Tailwind entry point, compiled to `static/css/tailwind.css`.
-- **`public/`** — Hugo build output, not committed.
-
-Hugo config is in `hugo.toml`. Key settings: dark mode via Tailwind `class` strategy, Dracula syntax highlighting, git-based lastmod dates, taxonomies disabled.
-
-Deployment is via Docker (see `Dockerfile`) with Caddy as web server.
+- `src/content/blog/` contains Markdown posts loaded by `src/content.config.ts`.
+- `src/pages/` defines static pages and RSS endpoints.
+- `src/layouts/` and `src/components/` contain shared Astro templates.
+- `src/styles/global.css` is the Tailwind CSS entry point. Astro builds it through the Tailwind Vite plugin.
+- `public/` contains assets copied directly into `dist/`.
+- `@astrojs/sitemap` generates the sitemap during the production build.
+- `Dockerfile` builds the static site and serves it with Caddy.

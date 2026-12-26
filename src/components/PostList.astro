@@ -1,0 +1,20 @@
+---
+import { formatDate, getPosts, postPath } from "../lib/blog";
+
+const posts = await getPosts();
+---
+
+<ul class="mt-10 space-y-8 list-inside">
+  {
+    posts.map(({ id, data }) => (
+      <li>
+        <a class="text-2xl block font-bold" href={postPath(id)}>
+          {data.title}
+        </a>
+        <time class="text-sm block" datetime={data.pubDate}>
+          {formatDate(data.pubDate)}
+        </time>
+      </li>
+    ))
+  }
+</ul>

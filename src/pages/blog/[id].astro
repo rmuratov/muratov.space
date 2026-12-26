@@ -1,0 +1,67 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { formatDate, getPosts, postPath } from "../../lib/blog";
+import { author } from "../../lib/metadata";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const lastModified = data.updatedDate ?? data.pubDate;
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: data.title,
+    description: data.description,
+    url: new URL(postPath(post.id), Astro.site).href,
+    datePublished: data.pubDate,
+    dateCreated: data.pubDate,
+    dateModified: lastModified,
+    wordCount: post.body?.trim().split(/\s+/u).length,
+    image: data.image && new URL(data.image, Astro.site).href,
+    author,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", Astro.site).href },
+      { "@type": "ListItem", position: 2, name: "Blog", item: new URL("/blog/", Astro.site).href },
+      { "@type": "ListItem", position: 3, name: data.title },
+    ],
+  },
+];
+---
+
+<Base
+  title={data.title}
+  description={data.description}
+  image={data.image}
+  type="article"
+  structuredData={structuredData}
+>
+  <div class="prose prose-lg dark:prose-invert font-serif prose-headings:font-sans prose-a:hover:text-sky-400">
+    <h1>{data.title}</h1>
+    <article>
+      <i>
+        <time datetime={data.pubDate}>{formatDate(data.pubDate)}</time>
+        {
+          lastModified !== data.pubDate && (
+            <>
+              {" "}
+              (updated <time datetime={lastModified}>{formatDate(lastModified)}</time>)
+            </>
+          )
+        }
+      </i>
+      <Content />
+    </article>
+  </div>
+</Base>

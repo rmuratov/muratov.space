@@ -3,6 +3,7 @@
     file_server
 
     redir /cv / permanent
+    redir /sitemap.xml /sitemap-index.xml permanent
 
     handle_errors {
         rewrite * /404.html

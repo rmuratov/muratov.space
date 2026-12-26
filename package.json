@@ -1,15 +1,24 @@
 {
-  "name": "muratov-space-hugo-theme",
-  "module": "index.ts",
+  "name": "muratov-space",
   "type": "module",
   "scripts": {
-    "tw": "npx tailwindcss -i ./tailwind.css -o ./static/css/tailwind.css --watch --minify",
-    "watch": "npx tailwindcss -i ./tailwind.css -o ./static/css/tailwind.css --watch"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@tailwindcss/typography": "^0.5.20",
-    "prettier": "^2.8.8",
-    "prettier-plugin-go-template": "^0.0.13",
-    "tailwindcss": "^3.4.19"
+    "@tailwindcss/vite": "^4.3.5",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^0.14.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2"
   }
 }
