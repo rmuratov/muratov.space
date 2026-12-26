@@ -43,7 +43,7 @@ type RecursieveType = Record<string, RecursieveType | null>
 
 It does not work. TypeScript says:
 
-```
+```text
 TS2456: Type alias RecursieveType circularly references itself.
 ```
 
