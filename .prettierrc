@@ -2,6 +2,7 @@
   "tabWidth": 2,
   "useTabs": false,
   "printWidth": 120,
+  "plugins": ["prettier-plugin-go-template"],
   "overrides": [
     {
       "files": ["*.html"],

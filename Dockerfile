@@ -1,4 +1,7 @@
-FROM hugomods/hugo:debian-reg-git-0.161.1 AS builder
+FROM ghcr.io/gohugoio/hugo:v0.173.1 AS builder
+
+# The image defaults to an unprivileged user that cannot write to /src
+USER root
 
 WORKDIR /src
 COPY . .

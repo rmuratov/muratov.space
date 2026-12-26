@@ -24,22 +24,22 @@
             />
 
             {{ block "meta_tags" . }}
-                {{ if .Params.description }}<meta name="description" content="{{ .Params.description }}" />{{ end }}
+                {{ if .Description }}<meta name="description" content="{{ .Description }}" />{{ end }}
 
 
                 <meta property="og:title" content="{{ .Title }}" />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="{{ .Permalink }}" />
                 {{ if .Params.image }}<meta property="og:image" content="{{ .Params.image | absURL }}" />{{ end }}
-                {{ if .Params.description }}
-                    <meta property="og:description" content="{{ .Params.description }}" />
+                {{ if .Description }}
+                    <meta property="og:description" content="{{ .Description }}" />
                 {{ end }}
 
 
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="{{ .Title }}" />
                 <meta name="twitter:image" content="{{ .Params.image | absURL }}" />
-                {{ if .Params.description }}
+                {{ if .Description }}
                     <meta name="twitter:description" content="{{ .Description }}" />
                 {{ end }}
                 {{ if .Site.Params.twitter_handle }}
