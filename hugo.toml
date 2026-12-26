@@ -6,7 +6,7 @@ enableRobotsTXT = true
 
 [markup]
 [markup.highlight]
-style = 'dracula'
+style = 'modus-vivendi'
 
 [markup.tableOfContents]
 endLevel = 2
