@@ -6,6 +6,7 @@
 
 @layer base {
   a:focus-visible,
+  pre:focus-visible,
   summary:focus-visible {
     @apply outline-2 outline-offset-4 outline-sky-300;
   }
