@@ -8,7 +8,7 @@
         </a>
         <a
             href="{{ "blog/" | relURL }}"
-            class="inline-flex min-h-8 items-center text-sm font-bold underline underline-offset-4 hover:text-sky-300 aria-[current=page]:text-sky-300 sm:text-base"
+            class="inline-flex min-h-8 items-center border-b-2 border-transparent text-sm font-bold underline underline-offset-4 hover:text-sky-300 aria-[current=page]:border-sky-300 aria-[current=page]:no-underline sm:text-base"
             {{ if and .IsSection (eq .Section "blog") }}aria-current="page"{{ end }}
         >
             All posts
